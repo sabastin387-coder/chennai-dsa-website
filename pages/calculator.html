@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free EMI calculator for personal, business, and home loans. Calculate your monthly EMI, total interest, and repayment amount instantly.">
+    <title>EMI Calculator - Chennai DSA Loan Agency</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="font-['Inter']">
+    <!-- Header -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-blue-600">
+                    <a href="../index.html">Chennai DSA</a>
+                </div>
+                
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="../index.html" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="personal-loan.html" class="text-gray-700 hover:text-blue-600 font-medium">Personal Loan</a>
+                    <a href="business-loan.html" class="text-gray-700 hover:text-blue-600 font-medium">Business Loan</a>
+                    <a href="calculator.html" class="text-blue-600 font-semibold">Calculator</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                    <a href="apply.html" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">Apply Now</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="lg:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-blue-50 to-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl lg:text-5xl font-bold mb-4">EMI Calculator</h1>
+            <p class="text-xl text-gray-600">Calculate your loan EMI in seconds</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Calculator Inputs -->
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h2 class="text-2xl font-bold mb-6">Loan Details</h2>
+                        
+                        <div class="space-y-6">
+                            <!-- Loan Type -->
+                            <div>
+                                <label class="block font-medium mb-3">Loan Type</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button class="loan-type-btn active px-4 py-3 border-2 border-blue-600 bg-blue-50 text-blue-600 rounded-lg font-semibold" data-type="personal">
+                                        Personal Loan
+                                    </button>
+                                    <button class="loan-type-btn px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-semibold hover:border-blue-600" data-type="business">
+                                        Business Loan
+                                    </button>
+                                    <button class="loan-type-btn px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-semibold hover:border-blue-600" data-type="home">
+                                        Home Loan
+                                    </button>
+                                    <button class="loan-type-btn px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-lg font-semibold hover:border-blue-600" data-type="lap">
+                                        LAP
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Loan Amount -->
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-medium">Loan Amount</label>
+                                    <span id="loan-amount-value" class="text-xl font-bold text-blue-600">₹5,00,000</span>
+                                </div>
+                                <input type="range" id="loan-amount" min="50000" max="5000000" step="50000" value="500000" class="w-full">
+                                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                    <span>₹50K</span>
+                                    <span>₹50L</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Interest Rate -->
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-medium">Interest Rate (p.a.)</label>
+                                    <span id="interest-rate-value" class="text-xl font-bold text-blue-600">10.5%</span>
+                                </div>
+                                <input type="range" id="interest-rate" min="8" max="24" step="0.1" value="10.5" class="w-full">
+                                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                    <span>8%</span>
+                                    <span>24%</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Tenure -->
+                            <div>
+                                <div class="flex justify-between items-center mb-3">
+                                    <label class="font-medium">Loan Tenure</label>
+                                    <span id="tenure-value" class="text-xl font-bold text-blue-600">60 months</span>
+                                </div>
+                                <input type="range" id="tenure" min="12" max="360" step="12" value="60" class="w-full">
+                                <div class="flex justify-between text-sm text-gray-500 mt-1">
+                                    <span>1 year</span>
+                                    <span>30 years</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div>
+                        <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white rounded-2xl shadow-xl p-8 mb-6">
+                            <h2 class="text-2xl font-bold mb-8">Monthly EMI</h2>
+                            <div class="text-center mb-8">
+                                <div class="text-5xl font-bold mb-2" id="emi-result">₹11,000</div>
+                                <p class="text-blue-100">per month</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="bg-white/10 rounded-lg p-4">
+                                    <p class="text-blue-100 text-sm mb-1">Principal Amount</p>
+                                    <p class="text-2xl font-bold" id="principal-display">₹5,00,000</p>
+                                </div>
+                                <div class="bg-white/10 rounded-lg p-4">
+                                    <p class="text-blue-100 text-sm mb-1">Total Interest</p>
+                                    <p class="text-2xl font-bold" id="total-interest">₹1,60,000</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl shadow-xl p-8">
+                            <h3 class="text-xl font-bold mb-4">Payment Breakdown</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center pb-4 border-b">
+                                    <span class="text-gray-600">Total Amount Payable</span>
+                                    <span class="text-xl font-bold" id="total-amount">₹6,60,000</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Principal Amount</span>
+                                    <span class="font-semibold" id="principal-amount-display">₹5,00,000</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Interest</span>
+                                    <span class="font-semibold" id="interest-amount-display">₹1,60,000</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Loan Tenure</span>
+                                    <span class="font-semibold" id="tenure-display">60 months (5 years)</span>
+                                </div>
+                            </div>
+                            
+                            <a href="apply.html" class="block mt-8 w-full bg-blue-600 text-white text-center px-6 py-4 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                                Apply for This Loan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Info Cards -->
+                <div class="grid md:grid-cols-3 gap-6 mt-12">
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="font-bold text-lg mb-2">What is EMI?</h3>
+                        <p class="text-gray-600">EMI (Equated Monthly Installment) is a fixed payment amount made by a borrower to a lender at a specified date each month.</p>
+                    </div>
+                    <div class="bg-green-50 rounded-xl p-6">
+                        <h3 class="font-bold text-lg mb-2">How EMI is Calculated?</h3>
+                        <p class="text-gray-600">EMI = [P x R x (1+R)^N]/[(1+R)^N-1] where P is principal, R is monthly interest rate, N is tenure in months.</p>
+                    </div>
+                    <div class="bg-purple-50 rounded-xl p-6">
+                        <h3 class="font-bold text-lg mb-2">Why Use Calculator?</h3>
+                        <p class="text-gray-600">Plan your finances better by knowing your monthly obligations before taking a loan. Make informed decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Apply?</h2>
+            <p class="text-xl mb-8">Get your loan approved in 24 hours</p>
+            <a href="apply.html" class="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-gray-100 font-semibold">
+                Apply Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Chennai DSA Loan Agency. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

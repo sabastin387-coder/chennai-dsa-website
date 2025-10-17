@@ -1,0 +1,33 @@
+Folder PATH listing for volume OS SSD
+Volume serial number is 64A5-9B27
+C:.
+|   DSA.zip
+|   FOLDER-STRUCTURE.txt
+|   index.html
+|   PROJECT-COMPLETE.md
+|   README.md
+|   START-HERE.md
+|   
++---css
+|       styles.css
+|       
++---docs
+|       BRAND-STYLE-GUIDE.md
+|       content-strategy-guide.md
+|       creative-engagement-ideas.md
+|       DSA-loan-agency-content.md
+|       PROJECT-SUMMARY.md
+|       SEO-PERFORMANCE-GUIDE.md
+|       WEBSITE-PLANNING-DOCUMENT.md
+|       WIREFRAMES-DESIGN-SPECS.md
+|       
++---images
++---js
+|       script.js
+|       
+\---pages
+        business-loan.html
+        calculator.html
+        contact.html
+        personal-loan.html
+        
